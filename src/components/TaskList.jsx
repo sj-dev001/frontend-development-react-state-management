@@ -1,0 +1,21 @@
+import TaskItem from "./TaskItem";
+
+export default function TaskList({ tasks, onEdit, onToggle, onDelete }) {
+  if (tasks.length === 0) {
+    return <p className="empty-message">No tasks to show.</p>;
+  }
+
+  return (
+    <ul className="task-list">
+      {tasks.map((task) => (
+        <TaskItem
+          key={task.id}
+          task={task}
+          onEdit={onEdit}
+          onToggle={onToggle}
+          onDelete={onDelete}
+        />
+      ))}
+    </ul>
+  );
+}
